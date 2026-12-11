@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plataforma Académica Inclusiva — Prototipo UX/UI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Enlace de salto para accesibilidad (Segmento 2) -->
+  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+
+  <!-- Barra superior global de navegación entre los 3 segmentos -->
+  <header class="global-switcher" role="banner">
+    <div class="switcher-brand">
+      <span class="brand-badge">HCI · UX/UI</span>
+      <strong>Portal Académico Inclusivo</strong>
+    </div>
+
+    <nav aria-label="Selector de segmento de usuario" class="segment-tabs">
+      <button class="seg-tab active" data-target="segmento-1" aria-pressed="true">
+        1. Estudiantes en Movilidad
+      </button>
+      <button class="seg-tab" data-target="segmento-2" aria-pressed="false">
+        2. Discapacidad Visual / Motora
+      </button>
+      <button class="seg-tab" data-target="segmento-3" aria-pressed="false">
+        3. Administradores y Docentes
+      </button>
+    </nav>
+
+    <div class="palette-legend" title="Regla de color 60-30-10 aplicada">
+      <span class="swatch s60">60% #F8F9FA</span>
+      <span class="swatch s30">30% #1E293B</span>
+      <span class="swatch s10">10% #2563EB</span>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =====================================================================
+         PANTALLA 1: SEGMENTO 1 — ESTUDIANTES EN MOVILIDAD (INTERFAZ MÓVIL)
+         ===================================================================== -->
+    <section id="segmento-1" class="screen-section active" aria-labelledby="title-seg1">
+      <div class="section-intro">
+        <h1 id="title-seg1">Segmento 1: Estudiantes en Movilidad</h1>
+        <p>Diseño móvil de alto contraste, áreas táctiles amplias (≥48px), guardado automático y recomendación contextual por IA.</p>
+      </div>
+
+      <div class="mobile-frame" role="region" aria-label="Simulador móvil para estudiantes">
+        <!-- Header móvil fijo -->
+        <div class="mobile-header">
+          <div class="mobile-logo">
+            <span class="icon-box" aria-hidden="true">🎓</span>
+            <span>Portal Estudiantil</span>
+          </div>
+          <button class="icon-btn-mobile" id="btn-notif" aria-label="Notificaciones, 1 nueva">
+            🔔 <span class="badge-dot">1</span>
+          </button>
+        </div>
+
+        <div class="mobile-body">
+          <!-- Tarjeta de IA Predictiva / Contextual -->
+          <article class="ai-card-mobile" id="ai-card-seg1" aria-live="polite">
+            <div class="ai-tag-row">
+              <span class="ai-badge">✨ SUGERIDO POR IA</span>
+              <span class="ai-reason">Por disponibilidad de tiempo</span>
+            </div>
+            <h2>Próxima clase: Diseño de Interacción</h2>
+            <p class="class-meta">📍 Aula 302 · Inicia en 15 min (14:00 h)</p>
+
+            <div class="mobile-ai-actions" id="seg1-ai-buttons">
+              <button class="btn-primary-touch" id="btn-confirm-class">
+                ✓ Confirmar Asistencia
+              </button>
+              <button class="btn-secondary-touch" id="btn-dismiss-class">
+                Descartar
+              </button>
+            </div>
+            <p class="ai-feedback-msg" id="seg1-ai-status" hidden></p>
+          </article>
+
+          <!-- Accesos Rápidos (Thumb-Friendly 2x2) -->
+          <h3 class="mobile-subhead">ACCESOS RÁPIDOS</h3>
+          <div class="quick-grid">
+            <button class="quick-tile" data-action="Horario cargado para hoy: 3 sesiones.">
+              <span class="tile-icon" aria-hidden="true">📅</span>
+              <span>Mi Horario</span>
+            </button>
+            <button class="quick-tile" data-action="Trámites express disponibles sin cola.">
+              <span class="tile-icon" aria-hidden="true">📄</span>
+              <span>Trámites</span>
+            </button>
+            <button class="quick-tile" data-action="Cubículos disponibles en Biblioteca Piso 2.">
+              <span class="tile-icon" aria-hidden="true">🏫</span>
+              <span>Reservas</span>
+            </button>
+            <button class="quick-tile" id="btn-voice-dictate" data-action="Dictado por voz activado: hable ahora...">
+              <span class="tile-icon" aria-hidden="true">🎙️</span>
+              <span>Dictado Voz</span>
+            </button>
+          </div>
+
+          <!-- Estado del sistema y guardado automático -->
+          <h3 class="mobile-subhead">ESTADO DEL SISTEMA</h3>
+          <div class="status-pill" role="status" aria-live="polite">
+            <span aria-hidden="true">✅</span>
+            <span id="mobile-autosave-text">Borrador guardado automáticamente · Listo en movilidad</span>
+          </div>
+        </div>
+
+        <!-- Bottom Navigation Bar -->
+        <nav class="mobile-bottom-nav" aria-label="Navegación inferior móvil">
+          <button class="nav-item active" aria-current="page">
+            <span aria-hidden="true">🏠</span>
+            <span>Inicio</span>
+          </button>
+          <button class="nav-item">
+            <span aria-hidden="true">📚</span>
+            <span>Clases</span>
+          </button>
+          <button class="nav-item">
+            <span aria-hidden="true">⚡</span>
+            <span>Gestiones</span>
+          </button>
+          <button class="nav-item">
+            <span aria-hidden="true">👤</span>
+            <span>Perfil</span>
+          </button>
+        </nav>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PANTALLA 2: SEGMENTO 2 — DISCAPACIDAD VISUAL O MOTORA (ACCESIBLE)
+         ===================================================================== -->
+    <section id="segmento-2" class="screen-section" aria-labelledby="title-seg2" hidden>
+      <div class="section-intro">
+        <h1 id="title-seg2">Segmento 2: Discapacidad Visual / Motora</h1>
+        <p>Navegación 100 % operable por teclado (Tab, Enter, Esc), foco visible reforzado, etiquetas semánticas y asistente conversacional multimodal.</p>
+      </div>
+
+      <div class="accessible-container" id="a11y-workspace">
+        <!-- Barra superior de herramientas de accesibilidad -->
+        <div class="a11y-toolbar">
+          <div class="a11y-shortcuts-info">
+            <span>Atajos activos: <kbd>Tab</kbd> Navegar · <kbd>Enter</kbd> Confirmar · <kbd>Esc</kbd> Detener / Cancelar</span>
+          </div>
+          <div class="a11y-toggles">
+            <button type="button" class="btn-outline" id="btn-high-contrast" aria-pressed="false">
+              🌗 Alto Contraste: OFF
+            </button>
+            <button type="button" class="btn-outline" id="btn-voice-summary">
+              🔊 Leer Resumen de Pantalla
+            </button>
+          </div>
+        </div>
+
+        <!-- Navegación semántica con foco visible -->
+        <nav aria-label="Menú principal accesible" class="a11y-nav">
+          <a href="#seg2-form" class="a11y-nav-link current">1. Inicio</a>
+          <a href="#seg2-form" class="a11y-nav-link">2. Trámites</a>
+          <a href="#seg2-form" class="a11y-nav-link">3. Reservas (Actual)</a>
+          <a href="#seg2-form" class="a11y-nav-link">4. Ayuda Teclado</a>
+        </nav>
+
+        <!-- Módulo IA Conversacional Multimodal -->
+        <div class="ai-multimodal-box" role="region" aria-label="Asistente conversacional multimodal">
+          <div class="ai-mm-header">
+            <span class="ai-badge">🎙️ ASISTENTE CONVERSACIONAL MULTIMODAL (IA)</span>
+            <span class="mm-state" id="mm-voice-state">En espera de comando</span>
+          </div>
+          <p class="mm-transcript" id="mm-transcript" aria-live="assertive">
+            "Hola. Tienes 2 salas accesibles disponibles hoy. Puedes usar el teclado o simular un comando de voz."
+          </p>
+          <div class="mm-controls">
+            <button type="button" class="btn-primary" id="btn-sim-voice-cmd">
+              🎤 Simular Comando: "Reservar Sala 2"
+            </button>
+            <button type="button" class="btn-secondary" id="btn-stop-voice">
+              ⏹ Detener Lectura (Esc)
+            </button>
+          </div>
+        </div>
+
+        <!-- Formulario semántico con validación clara (texto + icono, no solo color) -->
+        <form id="seg2-form" class="a11y-form" novalidate>
+          <h2>Solicitud de Reserva de Sala Accesible</h2>
+
+          <div class="form-group">
+            <label for="reserva-fecha">Fecha de reserva (Obligatorio)</label>
+            <input type="date" id="reserva-fecha" name="reserva-fecha" value="2026-12-12" required />
+          </div>
+
+          <div class="form-group">
+            <label for="reserva-sala">Seleccionar Sala</label>
+            <select id="reserva-sala" name="reserva-sala">
+              <option value="sala1">Sala 1 - Piso 3 (Ocupada en este horario)</option>
+              <option value="sala2" selected>Sala 2 - Planta Baja (Rampa y lector de pantalla)</option>
+              <option value="sala3">Sala 3 - Planta Baja (Disponible)</option>
+            </select>
+          </div>
+
+          <!-- Alerta semántica con icono + texto explícito -->
+          <div class="semantic-alert" id="seg2-alert" role="alert" aria-live="polite">
+            <span class="alert-icon" aria-hidden="true">⚠️</span>
+            <span id="seg2-alert-text">Aviso de estado: Sala 2 seleccionada (Planta Baja accesible).</span>
+          </div>
+
+          <div class="form-actions-row">
+            <button type="submit" class="btn-primary">
+              Confirmar Reserva (Enter)
+            </button>
+            <button type="button" class="btn-secondary" id="btn-cancel-seg2">
+              Cancelar y Reiniciar (Esc)
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PANTALLA 3: SEGMENTO 3 — ADMINISTRADORES Y DOCENTES (PANEL ESCRITORIO)
+         ===================================================================== -->
+    <section id="segmento-3" class="screen-section" aria-labelledby="title-seg3" hidden>
+      <div class="section-intro">
+        <h1 id="title-seg3">Segmento 3: Administradores y Docentes</h1>
+        <p>Panel de gestión masiva con modo oscuro descansado, opciones múltiples de carga y Agente IA con supervisión Human-in-the-Loop y deshacer (Undo).</p>
+      </div>
+
+      <div class="admin-layout" id="admin-panel">
+        <!-- Barra lateral fija -->
+        <aside class="admin-sidebar" aria-label="Módulos de administración">
+          <div class="admin-profile">
+            <strong>Panel Docente</strong>
+            <span>Admin: Laura Méndez</span>
+          </div>
+          <ul class="sidebar-menu">
+            <li><button type="button" class="side-link">📊 Inicio</button></li>
+            <li><button type="button" class="side-link active">📋 Registros y Notas</button></li>
+            <li><button type="button" class="side-link">📈 Reportes</button></li>
+            <li><button type="button" class="side-link">🛡️ Auditoría</button></li>
+          </ul>
+          <div class="sidebar-footer">
+            <button type="button" class="btn-outline full-w" id="btn-dark-mode" aria-pressed="false">
+              🌙 Modo Oscuro: OFF
+            </button>
+          </div>
+        </aside>
+
+        <!-- Área principal de trabajo -->
+        <div class="admin-main">
+          <!-- Cabecera de herramientas descubribles -->
+          <div class="admin-toolbar">
+            <div class="search-filters">
+              <input type="search" id="admin-search" placeholder="Buscar estudiante o ID..." aria-label="Buscar estudiante" />
+              <select id="admin-filter" aria-label="Filtrar por estado">
+                <option value="all">Todos los registros</option>
+                <option value="ia">Pendientes de revisión IA</option>
+                <option value="ok">Validados</option>
+              </select>
+            </div>
+            <div class="bulk-options">
+              <button type="button" class="btn-secondary" id="btn-csv-upload">📂 Subir .CSV / Excel</button>
+              <button type="button" class="btn-secondary" id="btn-export-data">⬇️ Exportar</button>
+            </div>
+          </div>
+
+          <!-- Panel de Agente IA (Human-in-the-Loop) -->
+          <div class="ai-agent-panel" role="region" aria-label="Agente IA de detección de anomalías">
+            <div class="agent-header">
+              <div>
+                <span class="ai-badge">🤖 AGENTE IA · DETECCIÓN DE ANOMALÍAS</span>
+                <p class="agent-desc">Supervisión humana obligatoria: ningún cambio se aplica sin tu aprobación.</p>
+              </div>
+              <button type="button" class="btn-secondary" id="btn-undo-admin" disabled>
+                ↩️ Deshacer Último Cambio (Undo)
+              </button>
+            </div>
+
+            <div class="anomalies-list" id="anomalies-list">
+              <div class="anomaly-item" data-row-id="014">
+                <div class="anomaly-info">
+                  <strong>Fila 014 (Carlos Ruiz):</strong> Nota duplicada detectada (<code>15 / 15</code> → sugerido <code>15</code>).
+                  <span class="confidence-pill high">Certeza IA: 96%</span>
+                </div>
+                <div class="anomaly-actions">
+                  <button type="button" class="btn-primary btn-sm btn-approve-ai" data-id="014" data-fix="15">
+                    ✓ Aprobar Corrección
+                  </button>
+                  <button type="button" class="btn-secondary btn-sm btn-reject-ai" data-id="014">
+                    ✕ Ignorar
+                  </button>
+                </div>
+              </div>
+
+              <div class="anomaly-item" data-row-id="016">
+                <div class="anomaly-info">
+                  <strong>Fila 016 (Diego Torres):</strong> Inasistencia atípica marcada con justificante médico adjunto.
+                  <span class="confidence-pill mid">Certeza IA: 78%</span>
+                </div>
+                <div class="anomaly-actions">
+                  <button type="button" class="btn-primary btn-sm btn-approve-ai" data-id="016" data-fix="Justificado">
+                    ✓ Aprobar Ajuste
+                  </button>
+                  <button type="button" class="btn-secondary btn-sm btn-reject-ai" data-id="016">
+                    ✕ Ignorar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabla de edición directa -->
+          <div class="table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Estudiante</th>
+                  <th>Asistencia</th>
+                  <th>Nota (Editable)</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="admin-table-body">
+                <tr data-status="ok">
+                  <td>013</td>
+                  <td>Ana Pérez</td>
+                  <td>95 %</td>
+                  <td contenteditable="true" aria-label="Nota de Ana Pérez">18</td>
+                  <td><span class="status-tag ok">Validado</span></td>
+                </tr>
+                <tr data-id="014" data-status="ia">
+                  <td>014</td>
+                  <td>Carlos Ruiz</td>
+                  <td>85 %</td>
+                  <td contenteditable="true" class="cell-nota" aria-label="Nota de Carlos Ruiz">15 / 15</td>
+                  <td><span class="status-tag warn">Revisar IA</span></td>
+                </tr>
+                <tr data-status="ok">
+                  <td>015</td>
+                  <td>Lucía Gómez</td>
+                  <td>100 %</td>
+                  <td contenteditable="true" aria-label="Nota de Lucía Gómez">19</td>
+                  <td><span class="status-tag ok">Validado</span></td>
+                </tr>
+                <tr data-id="016" data-status="ia">
+                  <td>016</td>
+                  <td>Diego Torres</td>
+                  <td class="cell-asist">70 % (Sin validar)</td>
+                  <td contenteditable="true" aria-label="Nota de Diego Torres">16</td>
+                  <td><span class="status-tag warn">Revisar IA</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="admin-bottom-bar">
+            <span id="admin-save-status" role="status">Listo para guardar cambios masivos.</span>
+            <button type="button" class="btn-primary" id="btn-save-admin">
+              💾 Confirmar y Guardar Cambios
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
