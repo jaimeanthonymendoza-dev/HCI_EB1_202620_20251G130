@@ -3,368 +3,252 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Plataforma Académica Inclusiva — Prototipo UX/UI</title>
+  <title>Conecta Pay — Billetera Digital</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Enlace de salto para accesibilidad (Segmento 2) -->
-  <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
-
-  <!-- Barra superior global de navegación entre los 3 segmentos -->
-  <header class="global-switcher" role="banner">
-    <div class="switcher-brand">
-      <span class="brand-badge">HCI · UX/UI</span>
-      <strong>Portal Académico Inclusivo</strong>
-    </div>
-
-    <nav aria-label="Selector de segmento de usuario" class="segment-tabs">
-      <button class="seg-tab active" data-target="segmento-1" aria-pressed="true">
-        1. Estudiantes en Movilidad
-      </button>
-      <button class="seg-tab" data-target="segmento-2" aria-pressed="false">
-        2. Discapacidad Visual / Motora
-      </button>
-      <button class="seg-tab" data-target="segmento-3" aria-pressed="false">
-        3. Administradores y Docentes
-      </button>
-    </nav>
-
-    <div class="palette-legend" title="Regla de color 60-30-10 aplicada">
-      <span class="swatch s60">60% #F8F9FA</span>
-      <span class="swatch s30">30% #1E293B</span>
-      <span class="swatch s10">10% #2563EB</span>
-    </div>
-  </header>
-
-  <main id="main-content">
-    <!-- =====================================================================
-         PANTALLA 1: SEGMENTO 1 — ESTUDIANTES EN MOVILIDAD (INTERFAZ MÓVIL)
-         ===================================================================== -->
-    <section id="segmento-1" class="screen-section active" aria-labelledby="title-seg1">
-      <div class="section-intro">
-        <h1 id="title-seg1">Segmento 1: Estudiantes en Movilidad</h1>
-        <p>Diseño móvil de alto contraste, áreas táctiles amplias (≥48px), guardado automático y recomendación contextual por IA.</p>
+  <div class="app-shell">
+    <!-- BARRA LATERAL IZQUIERDA (COMPARTIDA EN LOS 3 SEGMENTOS) -->
+    <aside class="sidebar" aria-label="Menú principal de Conecta Pay">
+      <div class="logo-box">
+        <svg class="logo-svg" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#2563EB" />
+          <path d="M12 20a8 8 0 0 1 13.66-5.66M28 20a8 8 0 0 1-13.66 5.66" stroke="#FFFFFF" stroke-width="2.8" fill="none" stroke-linecap="round" />
+          <circle cx="20" cy="20" r="3" fill="#FFFFFF" />
+        </svg>
+        <div class="logo-text">
+          <strong>Conecta Pay</strong>
+          <span>Billetera Digital</span>
+        </div>
       </div>
 
-      <div class="mobile-frame" role="region" aria-label="Simulador móvil para estudiantes">
-        <!-- Header móvil fijo -->
-        <div class="mobile-header">
-          <div class="mobile-logo">
-            <span class="icon-box" aria-hidden="true">🎓</span>
-            <span>Portal Estudiantil</span>
-          </div>
-          <button class="icon-btn-mobile" id="btn-notif" aria-label="Notificaciones, 1 nueva">
-            🔔 <span class="badge-dot">1</span>
-          </button>
-        </div>
+      <nav class="menu-list" id="sidebar-menu">
+        <button type="button" class="menu-item active" data-screen="seg1" data-nav="inicio">
+          <span>🏠</span> Inicio
+        </button>
+        <button type="button" class="menu-item" data-screen="seg2" data-nav="datos">
+          <span>🪪</span> Datos
+        </button>
+        <button type="button" class="menu-item" data-screen="seg1" data-nav="transferencia">
+          <span>💸</span> Transferencia
+        </button>
+        <button type="button" class="menu-item" data-screen="seg2" data-nav="agregar-cuenta">
+          <span>➕</span> Agregar cuenta
+        </button>
+        <button type="button" class="menu-item" data-screen="seg3" data-nav="ayuda">
+          <span>🤖</span> Ayuda
+        </button>
+        <button type="button" class="menu-item" data-screen="seg1" data-nav="promociones">
+          <span>🎁</span> Promociones
+        </button>
+      </nav>
 
-        <div class="mobile-body">
-          <!-- Tarjeta de IA Predictiva / Contextual -->
-          <article class="ai-card-mobile" id="ai-card-seg1" aria-live="polite">
-            <div class="ai-tag-row">
-              <span class="ai-badge">✨ SUGERIDO POR IA</span>
-              <span class="ai-reason">Por disponibilidad de tiempo</span>
-            </div>
-            <h2>Próxima clase: Diseño de Interacción</h2>
-            <p class="class-meta">📍 Aula 302 · Inicia en 15 min (14:00 h)</p>
+      <div class="sidebar-footer">
+        <span class="status-dot"></span> Red segura · Conectado
+      </div>
+    </aside>
 
-            <div class="mobile-ai-actions" id="seg1-ai-buttons">
-              <button class="btn-primary-touch" id="btn-confirm-class">
-                ✓ Confirmar Asistencia
-              </button>
-              <button class="btn-secondary-touch" id="btn-dismiss-class">
-                Descartar
-              </button>
-            </div>
-            <p class="ai-feedback-msg" id="seg1-ai-status" hidden></p>
-          </article>
-
-          <!-- Accesos Rápidos (Thumb-Friendly 2x2) -->
-          <h3 class="mobile-subhead">ACCESOS RÁPIDOS</h3>
-          <div class="quick-grid">
-            <button class="quick-tile" data-action="Horario cargado para hoy: 3 sesiones.">
-              <span class="tile-icon" aria-hidden="true">📅</span>
-              <span>Mi Horario</span>
-            </button>
-            <button class="quick-tile" data-action="Trámites express disponibles sin cola.">
-              <span class="tile-icon" aria-hidden="true">📄</span>
-              <span>Trámites</span>
-            </button>
-            <button class="quick-tile" data-action="Cubículos disponibles en Biblioteca Piso 2.">
-              <span class="tile-icon" aria-hidden="true">🏫</span>
-              <span>Reservas</span>
-            </button>
-            <button class="quick-tile" id="btn-voice-dictate" data-action="Dictado por voz activado: hable ahora...">
-              <span class="tile-icon" aria-hidden="true">🎙️</span>
-              <span>Dictado Voz</span>
-            </button>
+    <!-- ÁREA PRINCIPAL DERECHA -->
+    <div class="main-content">
+      <!-- ===================================================================
+           SEGMENTO 1: CONTROL DE GESTIÓN Y TRANSFERENCIA MONETARIA ("Inicio")
+           =================================================================== -->
+      <section id="seg1" class="screen active" aria-label="Control de gestión y transferencia">
+        <div class="top-bar">
+          <div>
+            <h1>Control de Gestión y Transferencia</h1>
+            <p class="subtitle">Revisa tu saldo, realiza transferencias y controla tu ahorro y gasto.</p>
           </div>
 
-          <!-- Estado del sistema y guardado automático -->
-          <h3 class="mobile-subhead">ESTADO DEL SISTEMA</h3>
-          <div class="status-pill" role="status" aria-live="polite">
-            <span aria-hidden="true">✅</span>
-            <span id="mobile-autosave-text">Borrador guardado automáticamente · Listo en movilidad</span>
+          <!-- Imagen del usuario a la derecha -->
+          <div class="user-profile-badge">
+            <svg class="avatar-svg" viewBox="0 0 64 64" width="54" height="54" aria-label="Foto de perfil del usuario">
+              <circle cx="32" cy="32" r="32" fill="#DBEAFE" />
+              <circle cx="32" cy="24" r="11" fill="#1E293B" />
+              <path d="M12 56c2-11 11-17 20-17s18 6 20 17" fill="#2563EB" />
+            </svg>
+            <div>
+              <strong>Carlos Mendoza</strong>
+              <span>@cmendoza · Verificado</span>
+            </div>
           </div>
         </div>
 
-        <!-- Bottom Navigation Bar -->
-        <nav class="mobile-bottom-nav" aria-label="Navegación inferior móvil">
-          <button class="nav-item active" aria-current="page">
-            <span aria-hidden="true">🏠</span>
-            <span>Inicio</span>
-          </button>
-          <button class="nav-item">
-            <span aria-hidden="true">📚</span>
-            <span>Clases</span>
-          </button>
-          <button class="nav-item">
-            <span aria-hidden="true">⚡</span>
-            <span>Gestiones</span>
-          </button>
-          <button class="nav-item">
-            <span aria-hidden="true">👤</span>
-            <span>Perfil</span>
-          </button>
-        </nav>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         PANTALLA 2: SEGMENTO 2 — DISCAPACIDAD VISUAL O MOTORA (ACCESIBLE)
-         ===================================================================== -->
-    <section id="segmento-2" class="screen-section" aria-labelledby="title-seg2" hidden>
-      <div class="section-intro">
-        <h1 id="title-seg2">Segmento 2: Discapacidad Visual / Motora</h1>
-        <p>Navegación 100 % operable por teclado (Tab, Enter, Esc), foco visible reforzado, etiquetas semánticas y asistente conversacional multimodal.</p>
-      </div>
-
-      <div class="accessible-container" id="a11y-workspace">
-        <!-- Barra superior de herramientas de accesibilidad -->
-        <div class="a11y-toolbar">
-          <div class="a11y-shortcuts-info">
-            <span>Atajos activos: <kbd>Tab</kbd> Navegar · <kbd>Enter</kbd> Confirmar · <kbd>Esc</kbd> Detener / Cancelar</span>
+        <!-- Tarjetas de Verificación, Saldo y Transferencia rápida -->
+        <div class="cards-row">
+          <div class="card">
+            <span class="card-label">Estado de cuenta</span>
+            <h2 class="verified-text" id="verify-status">✓ Cuenta Verificada</h2>
+            <p class="card-note">Identidad y límite mensual activos.</p>
+            <button type="button" class="btn-outline" id="btn-verify-toggle">Revalidar cuenta</button>
           </div>
-          <div class="a11y-toggles">
-            <button type="button" class="btn-outline" id="btn-high-contrast" aria-pressed="false">
-              🌗 Alto Contraste: OFF
-            </button>
-            <button type="button" class="btn-outline" id="btn-voice-summary">
-              🔊 Leer Resumen de Pantalla
-            </button>
+
+          <div class="card balance-card">
+            <span class="card-label">Saldo disponible</span>
+            <h2 class="balance-amount" id="balance-display">S/ 2,450.00</h2>
+            <p class="card-note">Actualizado en tiempo real</p>
+          </div>
+
+          <div class="card transfer-card">
+            <span class="card-label">Transferencia monetaria</span>
+            <form id="transfer-form" class="transfer-form">
+              <input type="text" id="dest-input" placeholder="Destino o celular (ej. 987654321)" required />
+              <input type="number" id="amount-input" placeholder="Monto (S/)" min="1" step="0.50" required />
+              <button type="submit" class="btn-primary">Enviar transferencia</button>
+            </form>
+            <p class="feedback-msg" id="transfer-feedback" role="status"></p>
           </div>
         </div>
 
-        <!-- Navegación semántica con foco visible -->
-        <nav aria-label="Menú principal accesible" class="a11y-nav">
-          <a href="#seg2-form" class="a11y-nav-link current">1. Inicio</a>
-          <a href="#seg2-form" class="a11y-nav-link">2. Trámites</a>
-          <a href="#seg2-form" class="a11y-nav-link">3. Reservas (Actual)</a>
-          <a href="#seg2-form" class="a11y-nav-link">4. Ayuda Teclado</a>
-        </nav>
-
-        <!-- Módulo IA Conversacional Multimodal -->
-        <div class="ai-multimodal-box" role="region" aria-label="Asistente conversacional multimodal">
-          <div class="ai-mm-header">
-            <span class="ai-badge">🎙️ ASISTENTE CONVERSACIONAL MULTIMODAL (IA)</span>
-            <span class="mm-state" id="mm-voice-state">En espera de comando</span>
+        <!-- Barra de Ahorro y Gasto -->
+        <div class="card budget-card">
+          <div class="budget-header">
+            <h2>Barra de Ahorro y Gasto Mensual</h2>
+            <span id="budget-summary">Ahorro: S/ 1,200 (60%) · Gasto: S/ 800 (40%)</span>
           </div>
-          <p class="mm-transcript" id="mm-transcript" aria-live="assertive">
-            "Hola. Tienes 2 salas accesibles disponibles hoy. Puedes usar el teclado o simular un comando de voz."
-          </p>
-          <div class="mm-controls">
-            <button type="button" class="btn-primary" id="btn-sim-voice-cmd">
-              🎤 Simular Comando: "Reservar Sala 2"
-            </button>
-            <button type="button" class="btn-secondary" id="btn-stop-voice">
-              ⏹ Detener Lectura (Esc)
-            </button>
+
+          <div class="budget-bar-track" role="img" aria-label="Barra comparativa de ahorro y gasto">
+            <div class="bar-savings" id="bar-savings" style="width: 60%;">Ahorro 60%</div>
+            <div class="bar-expense" id="bar-expense" style="width: 40%;">Gasto 40%</div>
+          </div>
+
+          <div class="budget-controls">
+            <button type="button" class="btn-secondary" id="btn-add-saving">+ Registrar S/ 100 de Ahorro</button>
+            <button type="button" class="btn-outline" id="btn-add-expense">+ Registrar S/ 100 de Gasto</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SEGMENTO 2: ADMINISTRACIÓN DE CUENTA EN LA RED ("Datos" sombreado)
+           =================================================================== -->
+      <section id="seg2" class="screen" aria-label="Administración de cuenta en la red" hidden>
+        <div class="top-bar">
+          <div>
+            <h1>Administración de Cuenta en la Red</h1>
+            <p class="subtitle">Datos personales, cuentas vinculadas y estado de conexión de red.</p>
           </div>
         </div>
 
-        <!-- Formulario semántico con validación clara (texto + icono, no solo color) -->
-        <form id="seg2-form" class="a11y-form" novalidate>
-          <h2>Solicitud de Reserva de Sala Accesible</h2>
-
-          <div class="form-group">
-            <label for="reserva-fecha">Fecha de reserva (Obligatorio)</label>
-            <input type="date" id="reserva-fecha" name="reserva-fecha" value="2026-12-12" required />
-          </div>
-
-          <div class="form-group">
-            <label for="reserva-sala">Seleccionar Sala</label>
-            <select id="reserva-sala" name="reserva-sala">
-              <option value="sala1">Sala 1 - Piso 3 (Ocupada en este horario)</option>
-              <option value="sala2" selected>Sala 2 - Planta Baja (Rampa y lector de pantalla)</option>
-              <option value="sala3">Sala 3 - Planta Baja (Disponible)</option>
-            </select>
-          </div>
-
-          <!-- Alerta semántica con icono + texto explícito -->
-          <div class="semantic-alert" id="seg2-alert" role="alert" aria-live="polite">
-            <span class="alert-icon" aria-hidden="true">⚠️</span>
-            <span id="seg2-alert-text">Aviso de estado: Sala 2 seleccionada (Planta Baja accesible).</span>
-          </div>
-
-          <div class="form-actions-row">
-            <button type="submit" class="btn-primary">
-              Confirmar Reserva (Enter)
-            </button>
-            <button type="button" class="btn-secondary" id="btn-cancel-seg2">
-              Cancelar y Reiniciar (Esc)
-            </button>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    <!-- =====================================================================
-         PANTALLA 3: SEGMENTO 3 — ADMINISTRADORES Y DOCENTES (PANEL ESCRITORIO)
-         ===================================================================== -->
-    <section id="segmento-3" class="screen-section" aria-labelledby="title-seg3" hidden>
-      <div class="section-intro">
-        <h1 id="title-seg3">Segmento 3: Administradores y Docentes</h1>
-        <p>Panel de gestión masiva con modo oscuro descansado, opciones múltiples de carga y Agente IA con supervisión Human-in-the-Loop y deshacer (Undo).</p>
-      </div>
-
-      <div class="admin-layout" id="admin-panel">
-        <!-- Barra lateral fija -->
-        <aside class="admin-sidebar" aria-label="Módulos de administración">
-          <div class="admin-profile">
-            <strong>Panel Docente</strong>
-            <span>Admin: Laura Méndez</span>
-          </div>
-          <ul class="sidebar-menu">
-            <li><button type="button" class="side-link">📊 Inicio</button></li>
-            <li><button type="button" class="side-link active">📋 Registros y Notas</button></li>
-            <li><button type="button" class="side-link">📈 Reportes</button></li>
-            <li><button type="button" class="side-link">🛡️ Auditoría</button></li>
-          </ul>
-          <div class="sidebar-footer">
-            <button type="button" class="btn-outline full-w" id="btn-dark-mode" aria-pressed="false">
-              🌙 Modo Oscuro: OFF
-            </button>
-          </div>
-        </aside>
-
-        <!-- Área principal de trabajo -->
-        <div class="admin-main">
-          <!-- Cabecera de herramientas descubribles -->
-          <div class="admin-toolbar">
-            <div class="search-filters">
-              <input type="search" id="admin-search" placeholder="Buscar estudiante o ID..." aria-label="Buscar estudiante" />
-              <select id="admin-filter" aria-label="Filtrar por estado">
-                <option value="all">Todos los registros</option>
-                <option value="ia">Pendientes de revisión IA</option>
-                <option value="ok">Validados</option>
-              </select>
-            </div>
-            <div class="bulk-options">
-              <button type="button" class="btn-secondary" id="btn-csv-upload">📂 Subir .CSV / Excel</button>
-              <button type="button" class="btn-secondary" id="btn-export-data">⬇️ Exportar</button>
-            </div>
-          </div>
-
-          <!-- Panel de Agente IA (Human-in-the-Loop) -->
-          <div class="ai-agent-panel" role="region" aria-label="Agente IA de detección de anomalías">
-            <div class="agent-header">
+        <div class="seg2-grid">
+          <!-- Izquierda/Centro: Perfil con imagen, nombre, apellido, DNI, cuentas y datos personales -->
+          <div class="card profile-detail-card">
+            <div class="profile-header-block">
+              <svg class="avatar-svg large" viewBox="0 0 64 64" width="76" height="76" aria-label="Foto del usuario">
+                <circle cx="32" cy="32" r="32" fill="#DBEAFE" />
+                <circle cx="32" cy="24" r="11" fill="#1E293B" />
+                <path d="M12 56c2-11 11-17 20-17s18 6 20 17" fill="#2563EB" />
+              </svg>
               <div>
-                <span class="ai-badge">🤖 AGENTE IA · DETECCIÓN DE ANOMALÍAS</span>
-                <p class="agent-desc">Supervisión humana obligatoria: ningún cambio se aplica sin tu aprobación.</p>
+                <h2>Carlos Alberto Mendoza Rojas</h2>
+                <p class="dni-tag">DNI: <strong>74829105</strong></p>
               </div>
-              <button type="button" class="btn-secondary" id="btn-undo-admin" disabled>
-                ↩️ Deshacer Último Cambio (Undo)
+            </div>
+
+            <div class="info-list">
+              <div class="info-row">
+                <span>Correo electrónico:</span>
+                <strong>carlos.mendoza@conectapay.pe</strong>
+              </div>
+              <div class="info-row">
+                <span>Teléfono registrado:</span>
+                <strong>+51 987 654 321</strong>
+              </div>
+              <div class="info-row">
+                <span>Dirección:</span>
+                <strong>Av. Javier Prado Este 1240, Lima</strong>
+              </div>
+              <div class="info-row">
+                <span>Cuentas bancarias vinculadas:</span>
+                <strong>BCP Ahorros (**** 4821) · Interbank (**** 9034)</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Derecha: WiFi estable 100% + Ayuda de IA en esquina inferior derecha -->
+          <div class="network-column">
+            <div class="card wifi-card">
+              <span class="card-label">Estado de red en la aplicación</span>
+              <div class="wifi-visual">
+                <svg viewBox="0 0 64 48" width="58" height="44" aria-hidden="true">
+                  <path d="M6 18a38 38 0 0 1 52 0" stroke="#16A34A" stroke-width="4.5" fill="none" stroke-linecap="round" />
+                  <path d="M15 27a25 25 0 0 1 34 0" stroke="#16A34A" stroke-width="4.5" fill="none" stroke-linecap="round" />
+                  <path d="M24 36a12 12 0 0 1 16 0" stroke="#16A34A" stroke-width="4.5" fill="none" stroke-linecap="round" />
+                  <circle cx="32" cy="43" r="4" fill="#16A34A" />
+                </svg>
+                <div>
+                  <strong class="wifi-percent">WiFi Estable 100%</strong>
+                  <p class="card-note">Latencia 12 ms · Canal cifrado activo</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Imagen de ayuda de IA en esquina inferior derecha -->
+            <div class="ai-corner-box">
+              <button type="button" class="ai-corner-btn" id="btn-jump-ai" title="Abrir Ayuda de la IA">
+                <svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">
+                  <rect width="48" height="48" rx="14" fill="#2563EB" />
+                  <rect x="13" y="16" width="22" height="16" rx="5" fill="#FFFFFF" />
+                  <circle cx="20" cy="24" r="2.5" fill="#1E293B" />
+                  <circle cx="28" cy="24" r="2.5" fill="#1E293B" />
+                  <line x1="24" y1="10" x2="24" y2="16" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+                <span>Ayuda IA</span>
               </button>
             </div>
-
-            <div class="anomalies-list" id="anomalies-list">
-              <div class="anomaly-item" data-row-id="014">
-                <div class="anomaly-info">
-                  <strong>Fila 014 (Carlos Ruiz):</strong> Nota duplicada detectada (<code>15 / 15</code> → sugerido <code>15</code>).
-                  <span class="confidence-pill high">Certeza IA: 96%</span>
-                </div>
-                <div class="anomaly-actions">
-                  <button type="button" class="btn-primary btn-sm btn-approve-ai" data-id="014" data-fix="15">
-                    ✓ Aprobar Corrección
-                  </button>
-                  <button type="button" class="btn-secondary btn-sm btn-reject-ai" data-id="014">
-                    ✕ Ignorar
-                  </button>
-                </div>
-              </div>
-
-              <div class="anomaly-item" data-row-id="016">
-                <div class="anomaly-info">
-                  <strong>Fila 016 (Diego Torres):</strong> Inasistencia atípica marcada con justificante médico adjunto.
-                  <span class="confidence-pill mid">Certeza IA: 78%</span>
-                </div>
-                <div class="anomaly-actions">
-                  <button type="button" class="btn-primary btn-sm btn-approve-ai" data-id="016" data-fix="Justificado">
-                    ✓ Aprobar Ajuste
-                  </button>
-                  <button type="button" class="btn-secondary btn-sm btn-reject-ai" data-id="016">
-                    ✕ Ignorar
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tabla de edición directa -->
-          <div class="table-wrapper">
-            <table class="admin-table">
-              <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>Estudiante</th>
-                  <th>Asistencia</th>
-                  <th>Nota (Editable)</th>
-                  <th>Estado</th>
-                </tr>
-              </thead>
-              <tbody id="admin-table-body">
-                <tr data-status="ok">
-                  <td>013</td>
-                  <td>Ana Pérez</td>
-                  <td>95 %</td>
-                  <td contenteditable="true" aria-label="Nota de Ana Pérez">18</td>
-                  <td><span class="status-tag ok">Validado</span></td>
-                </tr>
-                <tr data-id="014" data-status="ia">
-                  <td>014</td>
-                  <td>Carlos Ruiz</td>
-                  <td>85 %</td>
-                  <td contenteditable="true" class="cell-nota" aria-label="Nota de Carlos Ruiz">15 / 15</td>
-                  <td><span class="status-tag warn">Revisar IA</span></td>
-                </tr>
-                <tr data-status="ok">
-                  <td>015</td>
-                  <td>Lucía Gómez</td>
-                  <td>100 %</td>
-                  <td contenteditable="true" aria-label="Nota de Lucía Gómez">19</td>
-                  <td><span class="status-tag ok">Validado</span></td>
-                </tr>
-                <tr data-id="016" data-status="ia">
-                  <td>016</td>
-                  <td>Diego Torres</td>
-                  <td class="cell-asist">70 % (Sin validar)</td>
-                  <td contenteditable="true" aria-label="Nota de Diego Torres">16</td>
-                  <td><span class="status-tag warn">Revisar IA</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="admin-bottom-bar">
-            <span id="admin-save-status" role="status">Listo para guardar cambios masivos.</span>
-            <button type="button" class="btn-primary" id="btn-save-admin">
-              💾 Confirmar y Guardar Cambios
-            </button>
           </div>
         </div>
-      </div>
-    </section>
-  </main>
+      </section>
+
+      <!-- ===================================================================
+           SEGMENTO 3: AYUDA DE LA IA EN LA APP ("Ayuda" sombreado)
+           =================================================================== -->
+      <section id="seg3" class="screen" aria-label="Ayuda de la IA en la app" hidden>
+        <div class="top-bar">
+          <div>
+            <h1>Ayuda de la IA en Conecta Pay</h1>
+            <p class="subtitle">Asistente técnico y de soporte para resolver dudas sobre tu billetera o red.</p>
+          </div>
+        </div>
+
+        <!-- Pantalla de IA ubicada en la parte izquierda -->
+        <div class="seg3-layout">
+          <div class="card ai-chat-panel" role="region" aria-label="Pantalla de asistencia de IA">
+            <div class="ai-chat-header">
+              <span class="ai-pill">🤖 Asistente Técnico IA · Conecta Pay</span>
+              <span class="online-tag">En línea</span>
+            </div>
+
+            <div class="ai-messages" id="ai-messages">
+              <div class="msg bot-msg">
+                ¡Hola Carlos! Soy el asistente IA de <strong>Conecta Pay</strong>. Puedo ayudarte con soporte técnico, transferencias, vinculación de cuentas bancarias o problemas de conexión. ¿En qué te ayudo hoy?
+              </div>
+            </div>
+
+            <div class="quick-prompts">
+              <button type="button" class="chip-btn" data-q="¿Cómo vinculo otra cuenta bancaria?">Vincular cuenta</button>
+              <button type="button" class="chip-btn" data-q="Tengo un problema técnico con una transferencia">Soporte transferencia</button>
+              <button type="button" class="chip-btn" data-q="¿Cómo verifico mi red y datos?">Red y datos</button>
+            </div>
+
+            <form id="ai-chat-form" class="ai-input-row">
+              <input type="text" id="ai-question-input" placeholder="Escribe tu consulta técnica o sobre la app..." required />
+              <button type="submit" class="btn-primary">Consultar</button>
+            </form>
+          </div>
+
+          <div class="card ai-tips-panel">
+            <h2>Temas frecuentes de soporte</h2>
+            <ul class="help-topics">
+              <li><strong>Soporte técnico:</strong> Reinicio de sesión segura, errores de código y sincronización.</li>
+              <li><strong>Transferencias:</strong> Límites diarios, confirmaciones y tiempos de envío.</li>
+              <li><strong>Cuenta y red:</strong> Actualización de datos, DNI y estabilidad de conexión WiFi.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
 
   <script src="app.js"></script>
 </body>
