@@ -1,248 +1,146 @@
 document.addEventListener("DOMContentLoaded", () => {
-  /* ========================================================================
-     1. NAVEGACIÓN ENTRE LAS TRES INTERFACES (SEGMENTOS 1, 2 Y 3)
-     ======================================================================== */
-  const tabs = document.querySelectorAll(".seg-tab");
-  const sections = document.querySelectorAll(".screen-section");
+  const menuItems = document.querySelectorAll(".menu-item");
+  const screens = document.querySelectorAll(".screen");
 
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const targetId = tab.dataset.target;
-
-      tabs.forEach((t) => {
-        t.classList.remove("active");
-        t.setAttribute("aria-pressed", "false");
-      });
-      tab.classList.add("active");
-      tab.setAttribute("aria-pressed", "true");
-
-      sections.forEach((sec) => {
-        const isMatch = sec.id === targetId;
-        sec.hidden = !isMatch;
-        sec.classList.toggle("active", isMatch);
-      });
+  // Activa pantalla y sombrea la opción del menú lateral izquierdo
+  function openScreen(screenId, activeNavKey) {
+    screens.forEach((sec) => {
+      const match = sec.id === screenId;
+      sec.hidden = !match;
+      sec.classList.toggle("active", match);
     });
-  });
 
-  /* ========================================================================
-     2. INTERACCIONES SEGMENTO 1: ESTUDIANTES EN MOVILIDAD
-     ======================================================================== */
-  const btnConfirmClass = document.getElementById("btn-confirm-class");
-  const btnDismissClass = document.getElementById("btn-dismiss-class");
-  const seg1AiStatus = document.getElementById("seg1-ai-status");
-  const seg1AiButtons = document.getElementById("seg1-ai-buttons");
-  const mobileAutosave = document.getElementById("mobile-autosave-text");
-
-  btnConfirmClass.addEventListener("click", () => {
-    seg1AiButtons.hidden = true;
-    seg1AiStatus.hidden = false;
-    seg1AiStatus.textContent = "✓ Asistencia confirmada para Diseño de Interacción (Aula 302).";
-    mobileAutosave.textContent = "Sincronizado en tiempo real · Confirmación guardada";
-  });
-
-  btnDismissClass.addEventListener("click", () => {
-    seg1AiButtons.hidden = true;
-    seg1AiStatus.hidden = false;
-    seg1AiStatus.textContent = "Sugerencia descartada. Puedes revisar tu horario completo abajo.";
-  });
-
-  document.querySelectorAll(".quick-tile").forEach((tile) => {
-    tile.addEventListener("click", () => {
-      mobileAutosave.textContent = tile.dataset.action;
+    menuItems.forEach((btn) => {
+      const isActive =
+        (activeNavKey && btn.dataset.nav === activeNavKey) ||
+        (!activeNavKey && btn.dataset.screen === screenId && btn.dataset.nav === "inicio");
+      btn.classList.toggle("active", isActive);
     });
-  });
-
-  /* ========================================================================
-     3. INTERACCIONES SEGMENTO 2: DISCAPACIDAD VISUAL / MOTORA
-     ======================================================================== */
-  const a11yWorkspace = document.getElementById("a11y-workspace");
-  const btnHighContrast = document.getElementById("btn-high-contrast");
-  const btnVoiceSummary = document.getElementById("btn-voice-summary");
-  const btnSimVoiceCmd = document.getElementById("btn-sim-voice-cmd");
-  const btnStopVoice = document.getElementById("btn-stop-voice");
-  const mmState = document.getElementById("mm-voice-state");
-  const mmTranscript = document.getElementById("mm-transcript");
-  const selectSala = document.getElementById("reserva-sala");
-  const seg2AlertText = document.getElementById("seg2-alert-text");
-  const seg2Form = document.getElementById("seg2-form");
-  const btnCancelSeg2 = document.getElementById("btn-cancel-seg2");
-
-  // Alternar Modo Alto Contraste
-  btnHighContrast.addEventListener("click", () => {
-    const isHC = a11yWorkspace.classList.toggle("high-contrast");
-    btnHighContrast.setAttribute("aria-pressed", String(isHC));
-    btnHighContrast.textContent = isHC ? "🌗 Alto Contraste: ON" : "🌗 Alto Contraste: OFF";
-  });
-
-  // Simular lectura auditiva de resumen
-  btnVoiceSummary.addEventListener("click", () => {
-    mmState.textContent = "🔊 Leyendo resumen en voz alta...";
-    mmTranscript.textContent =
-      "Resumen: Formulario de Reserva de Sala. Fecha seleccionada: 12 de diciembre de 2026. Sala actual: Sala 2 Planta Baja. Presiona Enter para confirmar o Esc para detener.";
-  });
-
-  // Simular comando de voz multimodal
-  btnSimVoiceCmd.addEventListener("click", () => {
-    selectSala.value = "sala2";
-    mmState.textContent = "✓ Comando reconocido";
-    mmTranscript.textContent =
-      'Comando ejecutado: "Sala 2 - Planta Baja seleccionada". Confirma con Enter o cancela con Esc.';
-    seg2AlertText.textContent = "Aviso de estado: Sala 2 seleccionada mediante asistente de voz.";
-  });
-
-  // Detener lectura (botón o tecla Escape)
-  function stopVoiceReading() {
-    mmState.textContent = "⏹ Lectura detenida por el usuario";
-    mmTranscript.textContent = "Asistente en pausa. Control manual por teclado activo.";
   }
 
-  btnStopVoice.addEventListener("click", stopVoiceReading);
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !document.getElementById("segmento-2").hidden) {
-      stopVoiceReading();
-    }
+  menuItems.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      openScreen(btn.dataset.screen, btn.dataset.nav);
+    });
   });
 
-  // Validación semántica al cambiar sala
-  selectSala.addEventListener("change", () => {
-    if (selectSala.value === "sala1") {
-      seg2AlertText.textContent =
-        "Error semántico: La Sala 1 ya está ocupada en este bloque. Por favor elige Sala 2 o Sala 3.";
-    } else {
-      seg2AlertText.textContent =
-        "Aviso de estado: Sala accesible disponible y lista para confirmar.";
-    }
+  // Botón de ayuda IA en la esquina inferior derecha del Segmento 2 -> lleva a Segmento 3 ("ayuda" sombreado)
+  document.getElementById("btn-jump-ai").addEventListener("click", () => {
+    openScreen("seg3", "ayuda");
   });
 
-  seg2Form.addEventListener("submit", (e) => {
+  /* ========================================================================
+     SEGMENTO 1: VERIFICACIÓN, SALDO, TRANSFERENCIA Y BARRA AHORRO / GASTO
+     ======================================================================== */
+  let saldo = 2450.0;
+  let ahorro = 1200;
+  let gasto = 800;
+
+  const balanceDisplay = document.getElementById("balance-display");
+  const verifyStatus = document.getElementById("verify-status");
+  const transferForm = document.getElementById("transfer-form");
+  const transferFeedback = document.getElementById("transfer-feedback");
+  const barSavings = document.getElementById("bar-savings");
+  const barExpense = document.getElementById("bar-expense");
+  const budgetSummary = document.getElementById("budget-summary");
+
+  document.getElementById("btn-verify-toggle").addEventListener("click", () => {
+    verifyStatus.textContent = "✓ Cuenta Verificada (Hoy)";
+  });
+
+  function updateBudgetBar() {
+    const total = Math.max(ahorro + gasto, 1);
+    const pctAhorro = Math.round((ahorro / total) * 100);
+    const pctGasto = 100 - pctAhorro;
+
+    barSavings.style.width = `${pctAhorro}%`;
+    barSavings.textContent = `Ahorro ${pctAhorro}%`;
+
+    barExpense.style.width = `${pctGasto}%`;
+    barExpense.textContent = `Gasto ${pctGasto}%`;
+
+    budgetSummary.textContent = `Ahorro: S/ ${ahorro} (${pctAhorro}%) · Gasto: S/ ${gasto} (${pctGasto}%)`;
+  }
+
+  document.getElementById("btn-add-saving").addEventListener("click", () => {
+    ahorro += 100;
+    updateBudgetBar();
+  });
+
+  document.getElementById("btn-add-expense").addEventListener("click", () => {
+    gasto += 100;
+    updateBudgetBar();
+  });
+
+  transferForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    if (selectSala.value === "sala1") {
-      seg2AlertText.textContent =
-        "No se puede enviar: Sala 1 ocupada. Cambia a Sala 2 o Sala 3.";
-      selectSala.focus();
+    const dest = document.getElementById("dest-input").value.trim();
+    const monto = parseFloat(document.getElementById("amount-input").value);
+
+    if (!dest || isNaN(monto) || monto <= 0) return;
+
+    if (monto > saldo) {
+      transferFeedback.style.color = "#DC2626";
+      transferFeedback.textContent = "Saldo insuficiente para completar la transferencia.";
       return;
     }
-    seg2AlertText.textContent =
-      "✅ Reserva confirmada exitosamente. Comprobante enviado en formato accesible.";
-  });
 
-  btnCancelSeg2.addEventListener("click", () => {
-    selectSala.value = "sala2";
-    seg2AlertText.textContent = "Formulario restablecido a valores iniciales.";
+    saldo -= monto;
+    gasto += monto;
+    balanceDisplay.textContent = `S/ ${saldo.toLocaleString("es-PE", { minimumFractionDigits: 2 })}`;
+    transferFeedback.style.color = "#16A34A";
+    transferFeedback.textContent = `✓ Transferencia de S/ ${monto.toFixed(2)} enviada a ${dest}.`;
+    updateBudgetBar();
+    transferForm.reset();
   });
 
   /* ========================================================================
-     4. INTERACCIONES SEGMENTO 3: ADMINISTRADORES Y DOCENTES (HUMAN-IN-THE-LOOP)
+     SEGMENTO 3: ASISTENTE DE IA TÉCNICO Y DE LA APP
      ======================================================================== */
-  const adminPanel = document.getElementById("admin-panel");
-  const btnDarkMode = document.getElementById("btn-dark-mode");
-  const btnUndoAdmin = document.getElementById("btn-undo-admin");
-  const adminSaveStatus = document.getElementById("admin-save-status");
-  const adminSearch = document.getElementById("admin-search");
-  const adminFilter = document.getElementById("admin-filter");
+  const aiMessages = document.getElementById("ai-messages");
+  const aiChatForm = document.getElementById("ai-chat-form");
+  const aiQuestionInput = document.getElementById("ai-question-input");
 
-  // Pila para deshacer (Undo)
-  let lastActionUndo = null;
-
-  // Modo oscuro para fatiga visual
-  btnDarkMode.addEventListener("click", () => {
-    const isDark = adminPanel.classList.toggle("dark-mode");
-    btnDarkMode.setAttribute("aria-pressed", String(isDark));
-    btnDarkMode.textContent = isDark ? "☀️ Modo Oscuro: ON" : "🌙 Modo Oscuro: OFF";
-  });
-
-  // Aprobar propuestas de IA con supervisión humana
-  document.querySelectorAll(".btn-approve-ai").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const rowId = btn.dataset.id;
-      const fixValue = btn.dataset.fix;
-      const tableRow = document.querySelector(`#admin-table-body tr[data-id="${rowId}"]`);
-      const anomalyCard = document.querySelector(`.anomaly-item[data-row-id="${rowId}"]`);
-
-      if (!tableRow) return;
-
-      const statusBadge = tableRow.querySelector(".status-tag");
-      const targetCell =
-        rowId === "014" ? tableRow.querySelector(".cell-nota") : tableRow.querySelector(".cell-asist");
-
-      // Guardar estado anterior para Undo
-      lastActionUndo = {
-        rowId,
-        prevCellText: targetCell.textContent,
-        prevStatusText: statusBadge.textContent,
-        anomalyCard,
-      };
-
-      // Aplicar cambio aprobado por el humano
-      targetCell.textContent = fixValue;
-      statusBadge.textContent = "Validado";
-      statusBadge.classList.remove("warn");
-      statusBadge.classList.add("ok");
-      tableRow.dataset.status = "ok";
-
-      anomalyCard.hidden = true;
-      btnUndoAdmin.disabled = false;
-      adminSaveStatus.textContent = `Cambio aprobado en Fila ${rowId}. Puedes revertirlo con "Deshacer".`;
-    });
-  });
-
-  // Ignorar propuesta de IA
-  document.querySelectorAll(".btn-reject-ai").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const rowId = btn.dataset.id;
-      const anomalyCard = document.querySelector(`.anomaly-item[data-row-id="${rowId}"]`);
-      if (anomalyCard) anomalyCard.hidden = true;
-      adminSaveStatus.textContent = `Sugerencia de IA ignorada para la Fila ${rowId}.`;
-    });
-  });
-
-  // Botón Deshacer (Undo)
-  btnUndoAdmin.addEventListener("click", () => {
-    if (!lastActionUndo) return;
-    const { rowId, prevCellText, prevStatusText, anomalyCard } = lastActionUndo;
-    const tableRow = document.querySelector(`#admin-table-body tr[data-id="${rowId}"]`);
-    const statusBadge = tableRow.querySelector(".status-tag");
-    const targetCell =
-      rowId === "014" ? tableRow.querySelector(".cell-nota") : tableRow.querySelector(".cell-asist");
-
-    targetCell.textContent = prevCellText;
-    statusBadge.textContent = prevStatusText;
-    statusBadge.classList.remove("ok");
-    statusBadge.classList.add("warn");
-    tableRow.dataset.status = "ia";
-
-    if (anomalyCard) anomalyCard.hidden = false;
-    lastActionUndo = null;
-    btnUndoAdmin.disabled = true;
-    adminSaveStatus.textContent = `↩️ Acción revertida en Fila ${rowId}.`;
-  });
-
-  // Búsqueda y filtrado en tiempo real
-  function filterTable() {
-    const query = adminSearch.value.toLowerCase();
-    const filterVal = adminFilter.value;
-
-    document.querySelectorAll("#admin-table-body tr").forEach((row) => {
-      const textMatch = row.textContent.toLowerCase().includes(query);
-      const statusMatch = filterVal === "all" || row.dataset.status === filterVal;
-      row.hidden = !(textMatch && statusMatch);
-    });
+  function getAiReply(question) {
+    const q = question.toLowerCase();
+    if (q.includes("cuenta") || q.includes("vincular")) {
+      return "Para vincular otra cuenta bancaria, ve a la opción 'Agregar cuenta' o 'Datos' en el menú izquierdo y valida el código enviado a tu número registrado.";
+    }
+    if (q.includes("transferencia") || q.includes("técnico") || q.includes("error")) {
+      return "Soporte técnico: verifica que tu saldo cubra el monto más comisiones y que tu conexión esté estable. Si el error persiste, cierra y vuelve a abrir sesión.";
+    }
+    if (q.includes("red") || q.includes("wifi") || q.includes("datos")) {
+      return "En 'Datos' puedes revisar tu DNI, datos personales y el indicador de red 'WiFi Estable 100%' para confirmar una transmisión segura.";
+    }
+    return "Entendido. En Conecta Pay puedo guiarte paso a paso en transferencias, seguridad de cuenta, vinculación bancaria o diagnóstico técnico de conexión.";
   }
 
-  adminSearch.addEventListener("input", filterTable);
-  adminFilter.addEventListener("change", filterTable);
+  function sendAiMessage(text) {
+    const clean = text.trim();
+    if (!clean) return;
 
-  // Confirmación masiva y simulación de carga CSV
-  document.getElementById("btn-csv-upload").addEventListener("click", () => {
-    adminSaveStatus.textContent = "📂 Modo carga masiva (.CSV/Excel) listo para importar registros.";
+    const userDiv = document.createElement("div");
+    userDiv.className = "msg user-msg";
+    userDiv.textContent = clean;
+    aiMessages.appendChild(userDiv);
+
+    const botDiv = document.createElement("div");
+    botDiv.className = "msg bot-msg";
+    botDiv.textContent = getAiReply(clean);
+    aiMessages.appendChild(botDiv);
+
+    aiMessages.scrollTop = aiMessages.scrollHeight;
+  }
+
+  aiChatForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    sendAiMessage(aiQuestionInput.value);
+    aiQuestionInput.value = "";
   });
 
-  document.getElementById("btn-export-data").addEventListener("click", () => {
-    adminSaveStatus.textContent = "⬇️ Exportando reporte consolidado en formato .CSV...";
-  });
-
-  document.getElementById("btn-save-admin").addEventListener("click", () => {
-    adminSaveStatus.textContent = "✅ Todos los cambios masivos han sido guardados y auditados.";
+  document.querySelectorAll(".chip-btn").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      sendAiMessage(chip.dataset.q);
+    });
   });
 });
